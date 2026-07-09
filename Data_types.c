@@ -6,8 +6,15 @@ void type(struct Nova_Object* obj){
 	}
 	switch(obj->Type){
 		case (Nova_Int):{
-			struct Nova_Int_Object* a = (struct Nova_Int_Object*) obj;
 			printf("Int\n");
+			break;
+		}
+		case (Nova_Double) : {
+			printf("Double\n");
+			break;
+		}
+		case (Nova_Builtin) : {
+			printf("BuiltIn function\n");
 			break;
 		}
 		default :
@@ -29,6 +36,9 @@ void print(struct Nova_Object* generic){
 			struct Nova_Double_Object* double_obj = (struct Nova_Double_Object*) generic;
 			printf("%f\n",double_obj->value);
 			break;
+		}
+		case (Nova_Builtin):{
+			printf("%s /n",generic->Name);
 		}
 		default : {
 			printf("Invalid type");
@@ -100,201 +110,4 @@ struct Nova_Object* get_from_dict(struct Nova_Dict_Object* dict, char* key){
 		current = current->next; // index collision
 	}
 	return NULL;
-}
-
-// Arithmetic
-struct Nova_Object* addition(struct Nova_Object* L,struct Nova_Object* R){
-	switch(L->Type){
-		case Nova_Int :{
-			struct Nova_Int_Object* temp1 = (struct Nova_Int_Object*) L;
-			switch(R->Type){
-				case Nova_Int :{
-					struct Nova_Int_Object* temp2 = (struct Nova_Int_Object*) R;
-					struct Nova_Int_Object* ans = malloc(sizeof(struct Nova_Int_Object));
-					ans->obj.Name=NULL;
-					ans->obj.Type = Nova_Int;
-					ans->value = temp1->value+temp2->value;
-					return (struct Nova_Object*)ans;
-				}
-				case Nova_Double :{
-					struct Nova_Double_Object* temp2 = (struct Nova_Double_Object*) R;
-					struct Nova_Int_Object* ans = malloc(sizeof(struct Nova_Int_Object));
-					ans->obj.Name=NULL;
-					ans->obj.Type = Nova_Int;
-					ans->value = temp1->value+temp2->value;
-					return (struct Nova_Object*)ans;
-				}
-				default : return NULL;
-			}
-		}
-		case Nova_Double :{
-			struct Nova_Double_Object* temp1 = (struct Nova_Double_Object*) L;
-			switch(R->Type){
-				case Nova_Int :{
-					struct Nova_Int_Object* temp2 = (struct Nova_Int_Object*) R;
-					struct Nova_Double_Object* ans = malloc(sizeof(struct Nova_Double_Object));
-					ans->obj.Name=NULL;
-					ans->obj.Type = Nova_Double;
-					ans->value = temp1->value+temp2->value;
-					return (struct Nova_Object*)ans;
-				}
-				case Nova_Double :{
-					struct Nova_Double_Object* temp2 = (struct Nova_Double_Object*) R;
-					struct Nova_Double_Object* ans = malloc(sizeof(struct Nova_Double_Object));
-					ans->obj.Name=NULL;
-					ans->obj.Type = Nova_Double;
-					ans->value = temp1->value+temp2->value;
-					return (struct Nova_Object*)ans;
-				}
-				default : return NULL;
-			}
-		}
-		default : return NULL;
-	}
-}
-struct Nova_Object* multiplication(struct Nova_Object* L,struct Nova_Object* R){
-	switch(L->Type){
-		case Nova_Int :{
-			struct Nova_Int_Object* temp1 = (struct Nova_Int_Object*) L;
-			switch(R->Type){
-				case Nova_Int :{
-					struct Nova_Int_Object* temp2 = (struct Nova_Int_Object*) R;
-					struct Nova_Int_Object* ans = malloc(sizeof(struct Nova_Int_Object));
-					ans->obj.Name=NULL;
-					ans->obj.Type = Nova_Int;
-					ans->value = temp1->value*temp2->value;
-					return (struct Nova_Object*)ans;
-				}
-				case Nova_Double :{
-					struct Nova_Double_Object* temp2 = (struct Nova_Double_Object*) R;
-					struct Nova_Double_Object* ans = malloc(sizeof(struct Nova_Double_Object));
-					ans->obj.Name=NULL;
-					ans->obj.Type = Nova_Double;
-					ans->value = temp1->value*temp2->value;
-					return (struct Nova_Object*)ans;
-				}
-				default : return NULL;
-			}
-		}
-		case Nova_Double :{
-			struct Nova_Double_Object* temp1 = (struct Nova_Double_Object*) L;
-			switch(R->Type){
-				case Nova_Int :{
-					struct Nova_Int_Object* temp2 = (struct Nova_Int_Object*) R;
-					struct Nova_Double_Object* ans = malloc(sizeof(struct Nova_Double_Object));
-					ans->obj.Name=NULL;
-					ans->obj.Type = Nova_Double;
-					ans->value = temp1->value*temp2->value;
-					return (struct Nova_Object*)ans;
-				}
-				case Nova_Double :{
-					struct Nova_Double_Object* temp2 = (struct Nova_Double_Object*) R;
-					struct Nova_Double_Object* ans = malloc(sizeof(struct Nova_Double_Object));
-					ans->obj.Name=NULL;
-					ans->obj.Type = Nova_Double;
-					ans->value = temp1->value*temp2->value;
-					return (struct Nova_Object*)ans;
-				}
-			}
-		}
-		default : return NULL;
-	}
-}
-struct Nova_Object* subtraction(struct Nova_Object* L,struct Nova_Object* R){
-	switch(L->Type){
-		case Nova_Int :{
-			struct Nova_Int_Object* temp1 = (struct Nova_Int_Object*) L;
-			switch(R->Type){
-				case Nova_Int :{
-					struct Nova_Int_Object* temp2 = (struct Nova_Int_Object*) R;
-					struct Nova_Int_Object* ans = malloc(sizeof(struct Nova_Int_Object));
-					ans->obj.Name=NULL;
-					ans->obj.Type = Nova_Int;
-					ans->value = temp1->value-temp2->value;
-					return (struct Nova_Object*)ans;
-				}
-				case Nova_Double :{
-					struct Nova_Double_Object* temp2 = (struct Nova_Double_Object*) R;
-					struct Nova_Double_Object* ans = malloc(sizeof(struct Nova_Double_Object));
-					ans->obj.Name=NULL;
-					ans->obj.Type = Nova_Double;
-					ans->value = temp1->value-temp2->value;
-					return (struct Nova_Object*)ans;
-				}
-				default : return NULL;
-			}
-		}
-		case Nova_Double :{
-			struct Nova_Double_Object* temp1 = (struct Nova_Double_Object*) L;
-			switch(R->Type){
-				case Nova_Int :{
-					struct Nova_Int_Object* temp2 = (struct Nova_Int_Object*) R;
-					struct Nova_Double_Object* ans = malloc(sizeof(struct Nova_Double_Object));
-					ans->obj.Name=NULL;
-					ans->obj.Type = Nova_Double;
-					ans->value = temp1->value-temp2->value;
-					return (struct Nova_Object*)ans;
-				}
-				case Nova_Double :{
-					struct Nova_Double_Object* temp2 = (struct Nova_Double_Object*) R;
-					struct Nova_Double_Object* ans = malloc(sizeof(struct Nova_Double_Object));
-					ans->obj.Name=NULL;
-					ans->obj.Type = Nova_Double;
-					ans->value = temp1->value-temp2->value;
-					return (struct Nova_Object*)ans;
-				}
-				default : return NULL;
-			}
-		}
-		default : return NULL;
-	}
-}
-struct Nova_Object* division(struct Nova_Object* L,struct Nova_Object* R){
-	switch(L->Type){
-		case Nova_Int :{
-			struct Nova_Int_Object* temp1 = (struct Nova_Int_Object*) L;
-			switch(R->Type){
-				case Nova_Int :{
-					struct Nova_Int_Object* temp2 = (struct Nova_Int_Object*) R;
-					struct Nova_Int_Object* ans = malloc(sizeof(struct Nova_Int_Object));
-					ans->obj.Name=NULL;
-					ans->obj.Type = Nova_Int;
-					ans->value = temp1->value/temp2->value;
-					return (struct Nova_Object*)ans;
-				}
-				case Nova_Double :{
-					struct Nova_Double_Object* temp2 = (struct Nova_Double_Object*) R;
-					struct Nova_Double_Object* ans = malloc(sizeof(struct Nova_Double_Object));
-					ans->obj.Name=NULL;
-					ans->obj.Type = Nova_Double;
-					ans->value = temp1->value/temp2->value;
-					return (struct Nova_Object*)ans;
-				}
-				default : return NULL;
-			}
-		}
-		case Nova_Double :{
-			struct Nova_Double_Object* temp1 = (struct Nova_Double_Object*) L;
-			switch(R->Type){
-				case Nova_Int :{
-					struct Nova_Int_Object* temp2 = (struct Nova_Int_Object*) R;
-					struct Nova_Double_Object* ans = malloc(sizeof(struct Nova_Double_Object));
-					ans->obj.Name=NULL;
-					ans->obj.Type = Nova_Double;
-					ans->value = temp1->value/temp2->value;
-					return (struct Nova_Object*)ans;
-				}
-				case Nova_Double :{
-					struct Nova_Double_Object* temp2 = (struct Nova_Double_Object*) R;
-					struct Nova_Double_Object* ans = malloc(sizeof(struct Nova_Double_Object));
-					ans->obj.Name=NULL;
-					ans->obj.Type = Nova_Double;
-					ans->value = temp1->value/temp2->value;
-					return (struct Nova_Object*)ans;
-				}
-				default : return NULL;
-			}
-		}
-		default : return NULL;
-	}
 }
